@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunde Abdulrahman - Virtual Assistant Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f8fafc; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 80px 0 60px; text-align: center; }
+        .profile-badge { width: 120px; height: 120px; background: white; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: bold; color: #1e3a8a; border: 5px solid rgba(255,255,255,0.3); }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 700; }
+        .tagline { font-size: 1.3rem; opacity: 0.95; margin-bottom: 20px; }
+        .contact-info { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 20px; }
+        .contact-info span { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+        nav { background: white; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        nav ul { display: flex; justify-content: center; list-style: none; gap: 40px; flex-wrap: wrap; }
+        nav a { text-decoration: none; color: #1e3a8a; font-weight: 600; transition: color 0.3s; }
+        nav a:hover { color: #3b82f6; }
+        section { padding: 60px 0; }
+        section:nth-child(even) { background: white; }
+        .section-title { text-align: center; font-size: 2.2rem; color: #1e3a8a; margin-bottom: 40px; position: relative; padding-bottom: 15px; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: #3b82f6; border-radius: 2px; }
+        .about-content { max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem; line-height: 1.8; color: #555; }
+        .experience-card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); max-width: 800px; margin: 0 auto; border-left: 5px solid #3b82f6; }
+        .experience-card h3 { color: #1e3a8a; font-size: 1.4rem; margin-bottom: 5px; }
+        .experience-card .role { color: #3b82f6; font-weight: 600; margin-bottom: 15px; }
+        .experience-card ul { list-style: none; margin-top: 15px; }
+        .experience-card li { padding: 8px 0; padding-left: 25px; position: relative; }
+        .experience-card li::before { content: '✓'; position: absolute; left: 0; color: #3b82f6; font-weight: bold; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .skill-card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 3px 15px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s, box-shadow 0.3s; }
+        .skill-card:hover { transform: translateY(-5px); box-shadow: 0 6px 25px rgba(0,0,0,0.12); }
+        .skill-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .skill-card h4 { color: #1e3a8a; margin-bottom: 10px; }
+        .tools-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 900px; margin: 0 auto; }
+        .tool-tag { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 12px 25px; border-radius: 30px; font-weight: 600; font-size: 0.95rem; box-shadow: 0 3px 10px rgba(30, 58, 138, 0.3); }
+        .strengths-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .strength-card { text-align: center; padding: 30px 20px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .strength-card .icon { font-size: 3rem; margin-bottom: 15px; }
+        .strength-card h4 { color: #1e3a8a; margin-bottom: 10px; }
+        .contact-section { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; text-align: center; }
+        .contact-section .section-title { color: white; }
+        .contact-section .section-title::after { background: white; }
+        .contact-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+        .btn { padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: all 0.3s; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-primary { background: white; color: #1e3a8a; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        .btn-secondary:hover { background: white; color: #1e3a8a; }
+        .contact-details { margin-top: 40px; font-size: 1.1rem; line-height: 2; }
+        footer { background: #0f172a; color: white; text-align: center; padding: 25px 0; }
+        @media (max-width: 768px) { header h1 { font-size: 2rem; } .contact-info { flex-direction: column; gap: 10px; } nav ul { gap: 20px; font-size: 0.9rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="profile-badge">TA</div>
+            <h1>Tunde Abdulrahman</h1>
+            <p class="tagline">Entry-Level Virtual Assistant | Forex Tutor | Remote Support Specialist</p>
+            <div class="contact-info">
+                <span>📧 jaymedia000@gmail.com</span>
+                <span>📱 +234 816 858 9845</span>
+                <span>📍 Lagos, Nigeria</span>
+            </div>
+        </div>
+    </header>
+    <nav><div class="container"><ul>
+        <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#tools">Tools</a></li><li><a href="#strengths">Strengths</a></li><li><a href="#contact">Contact</a></li>
+    </ul></div></nav>
+    <section id="about"><div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>I am a motivated and detail-oriented Virtual Assistant with practical experience from voluntary forex tutoring. I have developed strong skills in remote communication, task organization, and digital tool management through supporting learners in achieving their goals.</p><br>
+            <p>My background in tutoring has equipped me with the ability to explain complex information clearly, manage schedules effectively, and maintain professional relationships — all essential qualities for providing excellent virtual assistance.</p><br>
+            <p>I am eager to bring my organizational skills, tech-savviness, and proactive attitude to support busy professionals and businesses with their administrative needs.</p>
+        </div>
+    </div></section>
+    <section id="experience"><div class="container">
+        <h2 class="section-title">Relevant Experience</h2>
+        <div class="experience-card">
+            <h3>Voluntary Forex Tutor</h3><p class="role">Self-Initiated Community Support | Remote | 2024 – Present</p>
+            <ul>
+                <li>Educate beginners on forex trading concepts, market basics, risk management, and trading discipline</li>
+                <li>Prepare learning materials, summaries, and step-by-step explanations to support student understanding</li>
+                <li>Communicate regularly with learners through email, chat, and online meetings</li>
+                <li>Organize lesson schedules, track learner progress, and maintain accurate records</li>
+                <li>Demonstrate strong remote communication, organization, and professionalism</li>
+            </ul>
+        </div>
+    </div></section>
+    <section id="skills"><div class="container">
+        <h2 class="section-title">Core Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card"><div class="skill-icon">📧</div><h4>Email Management</h4><p>Organizing inboxes, responding to inquiries, and managing correspondence professionally.</p></div>
+            <div class="skill-card"><div class="skill-icon">📅</div><h4>Calendar Management</h4><p>Scheduling appointments, organizing meetings, and managing time effectively.</p></div>
+            <div class="skill-card"><div class="skill-icon">🔍</div><h4>Online Research</h4><p>Conducting thorough internet research and compiling information into clear reports.</p></div>
+            <div class="skill-card"><div class="skill-icon">📊</div><h4>Data Entry</h4><p>Accurate and efficient data input, record keeping, and database management.</p></div>
+            <div class="skill-card"><div class="skill-icon">💬</div><h4>Customer Communication</h4><p>Professional written and verbal communication with clients and stakeholders.</p></div>
+            <div class="skill-card"><div class="skill-icon">📱</div><h4>Social Media Support</h4><p>Basic content scheduling, posting, and engagement assistance.</p></div>
+        </div>
+    </div></section>
+    <section id="tools"><div class="container">
+        <h2 class="section-title">Tools I Use</h2>
+        <div class="tools-container">
+            <div class="tool-tag">Google Workspace</div><div class="tool-tag">Microsoft Word</div><div class="tool-tag">Microsoft Excel</div><div class="tool-tag">PowerPoint</div><div class="tool-tag">Zoom</div><div class="tool-tag">WhatsApp Business</div><div class="tool-tag">Telegram</div><div class="tool-tag">Canva</div><div class="tool-tag">Trello</div><div class="tool-tag">Google Meet</div>
+        </div>
+    </div></section>
+    <section id="strengths"><div class="container">
+        <h2 class="section-title">My Strengths</h2>
+        <div class="strengths-grid">
+            <div class="strength-card"><div class="icon">🎯</div><h4>Detail-Oriented</h4><p>Careful attention to accuracy and quality in every task.</p></div>
+            <div class="strength-card"><div class="icon">⏰</div><h4>Time Management</h4><p>Efficient at prioritizing tasks and meeting deadlines consistently.</p></div>
+            <div class="strength-card"><div class="icon">🤝</div><h4>Reliability</h4><p>Dependable and committed to delivering excellent support.</p></div>
+            <div class="strength-card"><div class="icon">🧠</div><h4>Fast Learner</h4><p>Quick to adapt to new tools, systems, and processes.</p></div>
+            <div class="strength-card"><div class="icon">🔒</div><h4>Confidentiality</h4><p>Maintaining discretion and professionalism with sensitive information.</p></div>
+            <div class="strength-card"><div class="icon">💡</div><h4>Proactive</h4><p>Taking initiative and anticipating needs before they arise.</p></div>
+        </div>
+    </div></section>
+    <section id="contact" class="contact-section"><div class="container">
+        <h2 class="section-title">Let's Work Together</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 20px;">Ready to provide reliable virtual assistance for your business needs.</p>
+        <div class="contact-buttons"><a href="mailto:jaymedia000@gmail.com" class="btn btn-primary">📧 Email Me</a><a href="tel:+2348168589845" class="btn btn-secondary">📱 Call Me</a></div>
+        <div class="contact-details"><p><strong>Email:</strong> jaymedia000@gmail.com</p><p><strong>Phone:</strong> +234 816 858 9845</p><p><strong>Location:</strong> Lagos, Nigeria (Available for Remote Work)</p></div>
+    </div></section>
+    <footer><div class="container"><p>&copy; 2024 Tunde Abdulrahman. All Rights Reserved.</p></div></footer>
+</body>
+</html>
